@@ -39,7 +39,11 @@ def simulate_and_plot(
 
     # Simulate no longer blocks python until the simulation is done
     job = qmm.simulate(config, program, simulation_config)
-    job.wait_until("Done")
+
+    if hasattr(job, "wait_until"):
+        # OPX1000 / QOP 3.x
+        job.wait_until("Done")
+
     # Plot the simulated samples
     samples = job.get_simulated_samples()
     fig, ax = plt.subplots(nrows=len(samples.keys()), sharex=True)
